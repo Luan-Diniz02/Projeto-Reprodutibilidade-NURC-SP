@@ -1,0 +1,6 @@
+transformers
+datasets==2.19.2
+evaluate
+jiwer
+soundfile
+librosa
