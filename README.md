@@ -1,3 +1,13 @@
+# 🎙️ Análise de Modelos de Fala (ASR) com OpenAI Whisper & Python
+
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![AI](https://img.shields.io/badge/Model-OpenAI_Whisper-green)
+![Data](https://img.shields.io/badge/Focus-Data_Analysis-orange)
+
+> **Resumo Técnico:** Implementação e validação de modelos de Reconhecimento Automático de Fala (ASR), com foco na performance do **Distil-Whisper (OpenAI)** e Wav2Vec2. O projeto envolveu pipeline de processamento de dados em **Python**, uso de **GPU** para inferência e análise comparativa de métricas de erro (WER).
+
+---
+
 # Análise de Reprodutibilidade de Modelos ASR (Lima et al., 2024)
 
 Este repositório documenta o projeto de reprodução científica conduzido por **Luan Pereira Diniz** (Unifesspa) na disciplina de Aprendizagem de Máquina. O foco é o artigo "A Large Dataset of Spontaneous Speech with the Accent Spoken in São Paulo for Automatic Speech Recognition Evaluation" [1].
