@@ -1,0 +1,119 @@
+{
+  "study": {
+    "title": "A Large Dataset of Spontaneous Speech with the Accent Spoken in São Paulo for Automatic Speech Recognition Evaluation",
+    "authors": [
+      "Rodrigo Lima",
+      "Sidney E. Leal",
+      "Arnaldo Candido Junior",
+      "Sandra M. Aluísio"
+    ],
+    "year": 2024,
+    "venue": "BRACIS 2024 (SBC)",
+    "paper_url": "https://sol.sbc.org.br/index.php/bracis/article/view/33550",
+    "dataset_hf": "RodrigoLimaRFL/nurc-sp-hugging-face",
+    "dataset_split": "test",
+    "reference_repo": "https://github.com/RodrigoLimaRFL/Distil-Whisper-NURC-SP-Docker",
+    "reference_script": "7-fine_tune.py"
+  },
+  "environment": {
+    "original_hardware": "NVIDIA DGX A100 80GB",
+    "reproduction_hardware": "Google Colab NVIDIA T4 15GB",
+    "python_version": "3.12",
+    "packages": {
+      "transformers": "4.57.1",
+      "datasets": "2.19.2",
+      "evaluate": "0.4.6",
+      "jiwer": "4.0.0",
+      "soundfile": "0.13.1",
+      "librosa": "0.11.0"
+    }
+  },
+  "errata": [
+    {
+      "model_id": "distil-whisper-base",
+      "note": "No relatório PDF original e na versão anterior do README, o WER reproduzido do modelo base foi transcrito como 33.863%, mas o log real gravado na célula 12 do notebook é 33.06290518266155% (33.063%). Este registro utiliza o valor exato do log."
+    }
+  ],
+  "models": [
+    {
+      "id": "wav2vec2-nurc-sp-1",
+      "name": "Wav2Vec2-NURC-SP-1",
+      "family": "Wav2Vec2-XLSR-53",
+      "hf_repo": "sidleal/Wav2Vec2-NURC-SP-1",
+      "paper_wer": 43.44,
+      "reproduced_wer": null,
+      "status": "unavailable",
+      "artifact_available": false,
+      "notebook": null,
+      "notes": "Repositório Hugging Face sem arquivos de pesos nem configuração."
+    },
+    {
+      "id": "wav2vec2-nurc-sp-2",
+      "name": "Wav2Vec2-NURC-SP-2",
+      "family": "Wav2Vec2-XLSR-53",
+      "hf_repo": "sidleal/Wav2Vec2-NURC-SP-2",
+      "paper_wer": 33.73,
+      "reproduced_wer": null,
+      "status": "unavailable",
+      "artifact_available": false,
+      "notebook": null,
+      "notes": "Repositório Hugging Face sem arquivos de pesos nem configuração."
+    },
+    {
+      "id": "distil-whisper-base",
+      "name": "Distil-Whisper-NURC-SP (Base)",
+      "family": "Distil-Whisper",
+      "hf_repo": "RodrigoLimaRFL/distil-large-nurc-sp",
+      "paper_wer": 36.25,
+      "reproduced_wer": 33.06290518266155,
+      "status": "discrepancy",
+      "artifact_available": true,
+      "notebook": "notebooks/eval_distil_whisper_base.ipynb",
+      "notes": "WER 3.187 p.p. melhor que o reportado no artigo; possível atualização silenciosa do artefato ou variação de normalização/dependências."
+    },
+    {
+      "id": "distil-whisper-finetuned",
+      "name": "Distil-Whisper-NURC-SP (Fine-Tuned)",
+      "family": "Distil-Whisper",
+      "hf_repo": "RodrigoLimaRFL/distil-whisper-nurc-sp-fine-tuned",
+      "paper_wer": 24.22,
+      "reproduced_wer": 24.196374955575436,
+      "status": "validated",
+      "artifact_available": true,
+      "notebook": "notebooks/eval_distil_whisper_finetuned.ipynb",
+      "notes": "Diferença mínima de -0.024 p.p. em relação ao artigo, validando o resultado principal."
+    }
+  ],
+  "reproducibility_scorecard": [
+    {
+      "dimension": "Dataset Público (split test)",
+      "score": 100,
+      "status": "Atendido",
+      "detail": "Disponível em RodrigoLimaRFL/nurc-sp-hugging-face (requer trust_remote_code=True)."
+    },
+    {
+      "dimension": "Código-Fonte de Avaliação",
+      "score": 85,
+      "status": "Parcial",
+      "detail": "Script 7-fine_tune.py localizado no GitHub, mas sem lockfile de dependências."
+    },
+    {
+      "dimension": "Artefatos de Modelo (HF Hub)",
+      "score": 50,
+      "status": "Parcial",
+      "detail": "Apenas 2 de 4 modelos disponíveis (Distil-Whisper OK; Wav2Vec2 sem pesos)."
+    },
+    {
+      "dimension": "Reprodutibilidade de Inferência",
+      "score": 90,
+      "status": "Atendido",
+      "detail": "Modelo principal validado com desvio de -0.024 p.p.; base com -3.187 p.p."
+    },
+    {
+      "dimension": "Viabilidade de Re-treinamento",
+      "score": 20,
+      "status": "Restrito",
+      "detail": "Treino original exigiu NVIDIA DGX A100 80GB (inviável em GPU T4 15GB)."
+    }
+  ]
+}
