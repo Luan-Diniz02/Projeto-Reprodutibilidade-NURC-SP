@@ -1,6 +1,9 @@
-transformers
+# Dependências para inferência ASR (GPU / Google Colab)
+torch>=2.1.0
+transformers>=4.40.0,<5.0.0
 datasets==2.19.2
-evaluate
-jiwer
-soundfile
-librosa
+evaluate>=0.4.2
+jiwer>=3.0.4
+soundfile>=0.12.1
+librosa>=0.10.2
+tqdm>=4.66.0

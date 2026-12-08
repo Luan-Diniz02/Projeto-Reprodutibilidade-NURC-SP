@@ -1,0 +1,4 @@
+# Dependências leves para testes, análise local e geração de gráficos (CPU)
+numpy>=1.26.0
+Pillow>=10.0.0
+pytest>=8.0.0
